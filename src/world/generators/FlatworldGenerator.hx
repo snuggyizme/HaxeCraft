@@ -1,7 +1,5 @@
 package world.generators;
 
-import Std;
-import Math;
 import h3d.Vector;
 
 class FlatworldGenerator extends Generator {

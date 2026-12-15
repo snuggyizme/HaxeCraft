@@ -1,23 +1,28 @@
 package world;
 
+import haxe.Int32;
 import h3d.Vector;
 
 class Chunk {
 	public static inline var DIMENSION: Int = 16;
 	public static inline var DIMENSION_CUBED: Int = DIMENSION * DIMENSION * DIMENSION;
 	
-	public function new() : Void {
+	public var pos: Vector;
+	private var blocks: Array<Int32>; // Use getBlock/setBlock //
+
+	public function new(pos: Vector) : Void {
+		this.pos = pos;
+
 		blocks = [];
 		blocks.resize(DIMENSION * DIMENSION * DIMENSION);
 	}
 
-	public inline function getBlock(x: Int, y: Int, z: Int) : Int {
+	public inline function getBlock(x: Int, y: Int, z: Int) : Int32 {
 		return blocks[x + DIMENSION * (y + DIMENSION * z)];
 	}
 
 	public inline function setBlock(x: Int, y: Int, z: Int, id: Int) : Void {
-		blocks[x + DIMENSION * (y + DIMENSION * z)] = id;
+		blocks[x + DIMENSION * (y + DIMENSION * z)] = BlockData.create(id, 0);
 	}
 
-	var blocks: Array<Int>;
 }
