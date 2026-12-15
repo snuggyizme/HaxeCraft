@@ -25,4 +25,8 @@ class Chunk {
 		blocks[x + DIMENSION * (y + DIMENSION * z)] = BlockData.create(id, 0);
 	}
 
+	public inline function setBlockArray(newBlocks: Array<Int32>) : Void {
+		blocks = newBlocks;
+	}
+
 }

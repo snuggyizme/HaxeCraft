@@ -4,9 +4,7 @@ import h3d.Vector;
 
 class FlatworldGenerator extends Generator {
 	public override function generateBlocks(chunkPos: Vector) : Array<Int> {
-		var pos: Vector = chunkPos * Chunk.DIMENSION;
-
-		var blocks: Array<Int> = [for (i in 0...Chunk.DIMENSION_CUBED) BlockRegistry.getBlockID("_")];
+		var blocks: Array<Int> = [for (_i in 0...Chunk.DIMENSION_CUBED) BlockRegistry.getBlockID("_")];
 
 		for (x in 0...Chunk.DIMENSION) {
 			for (z in 0...Chunk.DIMENSION) {
@@ -18,6 +16,6 @@ class FlatworldGenerator extends Generator {
 			}
 		}
 
-		return [];
+		return blocks;
 	}
 }
