@@ -3,5 +3,4 @@
 -lib hlsdl
 -main Main
 -hl build/main.hl
--D windowSize=800x600
--D windowTitle=BallTestHaxe
+-D windowTitle=HaxeCraft
