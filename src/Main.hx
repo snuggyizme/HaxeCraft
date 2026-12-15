@@ -1,3 +1,5 @@
+// pub/priv static inline/override final function
+
 class Main extends hxd.App {
 	static function main() : Void {
 		new Main();

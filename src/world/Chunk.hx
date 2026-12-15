@@ -4,7 +4,7 @@ import h3d.Vector;
 
 class Chunk {
 	public static inline var DIMENSION: Int = 16;
-	public static final DIMENSION_VECTOR = new Vector(DIMENSION, DIMENSION, DIMENSION);
+	public static inline var DIMENSION_CUBED: Int = DIMENSION * DIMENSION * DIMENSION;
 	
 	public function new() : Void {
 		blocks = [];
