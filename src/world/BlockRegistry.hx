@@ -1,7 +1,5 @@
 package world;
 
-import hxd.fmt.blend.Data.Block;
-
 class BlockRegistry {
 	public static var definitions: Map<Int, BlockDef> = [
 		0 => new BlockDef("Air", 0, false, true, false),

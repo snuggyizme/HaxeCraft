@@ -15,8 +15,10 @@ class Main extends hxd.App {
 	var updateTargets: Array<Obj3D> = [];
 
 	override function init() : Void {
+		trace("Main init");
+
 		// Setup assorted things
-		hxd.Window.getInstance().displayMode = hxd.Window.DisplayMode.Fullscreen; // If you're gonna fuckin work
+		// hxd.Window.getInstance().displayMode = hxd.Window.DisplayMode.Fullscreen; // If you're gonna fuckin work
 		
 		var testChunk = new Chunk(new Vector(0, 0, 0));
 		testChunk.setBlockArray(FlatworldGenerator.generateBlocks(testChunk.pos));
