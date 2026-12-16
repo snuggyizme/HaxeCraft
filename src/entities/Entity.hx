@@ -1,4 +1,4 @@
 package entities;
 
-class Entity extends Obj3D {	
+class Entity extends Obj3D {
 }
