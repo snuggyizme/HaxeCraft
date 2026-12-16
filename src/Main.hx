@@ -2,12 +2,17 @@ import world.generators.FlatworldGenerator;
 import h3d.Vector;
 import world.Chunk;
 
-// pub/priv static inline/override final function
+// pub/priv static inline/override final function :3
 
 class Main extends hxd.App {
+	static inline var FIXED_UPDATE_TIME: Float = 1.0 / 60.0;
+
 	static function main() : Void {
 		new Main();
 	}
+
+	var fixedUpdateDelta: Float = 0.0;
+	var updateTargets: Array<Obj3D> = [];
 
 	override function init() : Void {
 		// Setup assorted things
@@ -18,6 +23,17 @@ class Main extends hxd.App {
 	}
 
 	override function update(delta: Float) : Void {
+		fixedUpdateDelta += delta;
 
+		if ( fixedUpdateDelta > FIXED_UPDATE_TIME ) {
+			fixedUpdate(fixedUpdateDelta);
+			fixedUpdateDelta = 0.0;
+		}
+
+		for (obj in updateTargets) { obj.update(delta); }
+	}
+
+	function fixedUpdate(delta: Float) : Void {
+		for (obj in updateTargets) { obj.fixedUpdate(delta); }
 	}
 }
