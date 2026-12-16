@@ -9,6 +9,7 @@ class Obj3D {
 	public var vx(default, set): Float;
 	public var vy(default, set): Float;
 	public var vz(default, set): Float;
+	public var coupleVisual: Bool = true;
 
 	private inline function set_pos(value: Vector) : Vector {
 		x = value.x;
@@ -26,16 +27,19 @@ class Obj3D {
 
 	private inline function set_x(value: Float) : Float {
 		pos.x = value;
+		if ( coupleVisual ) vx = value;
 		return value;
 	}
 
 	private inline function set_y(value: Float) : Float {
 		pos.y = value;
+		if ( coupleVisual ) vy = value;
 		return value;
 	}
 
 	private inline function set_z(value: Float) : Float {
 		pos.z = value;
+		if ( coupleVisual ) vz = value;
 		return value;
 	}
 
