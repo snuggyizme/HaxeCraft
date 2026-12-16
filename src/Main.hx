@@ -14,7 +14,7 @@ class Main extends hxd.App {
 		hxd.Window.getInstance().displayMode = hxd.Window.DisplayMode.Fullscreen; // If you're gonna fuckin work
 		
 		var testChunk = new Chunk(new Vector(0, 0, 0));
-		testChunk.setBlockArray(new FlatworldGenerator().generateBlocks(testChunk.pos));
+		testChunk.setBlockArray(FlatworldGenerator.generateBlocks(testChunk.pos));
 	}
 
 	override function update(delta: Float) : Void {
