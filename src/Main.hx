@@ -1,3 +1,6 @@
+import h3d.mat.Texture;
+import hxd.Res;
+import h3d.shader.DirLight;
 import graphics.Skybox;
 import world.generators.FlatworldGenerator;
 import h3d.Vector;
@@ -19,7 +22,10 @@ class Main extends hxd.App {
 		trace("Main init");
 
 		// Setup assorted things
-		hxd.Res.initEmbed();
+		Res.initEmbed();
+		var atlas: Texture = Res.atlas_png.toTexture();
+		atlas.filter = Nearest;
+		atlas.mipMap = None;
 		// hxd.Window.getInstance().displayMode = hxd.Window.DisplayMode.Fullscreen; // If you're gonna fuckin work
 		
 		var testChunk = new Chunk(new Vector(0, 0, 0));
@@ -32,6 +38,12 @@ class Main extends hxd.App {
 		s3d.camera.fovY = 50.0;
 		new h3d.scene.CameraController(s3d).loadFromCamera();
 
+		// Add sun
+		var sun = new DirLight();
+		sun.direction = new Vector(0.0, 0.0, -1.0);
+		testChunk.mesh.material.mainPass.addShader(sun);
+
+		// Add skybox
 		updateTargets.push(new Skybox(s3d));
 	}
 

@@ -74,84 +74,99 @@ class Chunk extends Obj3D {
 	public function buildMesh() : Void {
 		var points: Array<Point> = [];
 		var uvs: Array<UV> = [];
-		
-		function add(a: Point, b: Point, c: Point, d: Point, tile: Int) : Void {
-			points = points.concat([a, b, c, a, c, d]);
-			
-			var basePos = Atlas.getTex(tile);
-
-			var u0: Float = basePos.x;
-			var u1: Float = basePos.x + 1;
-			var v0: Float = basePos.y;
-			var v1: Float = basePos.y + 1;
-
-			uvs = uvs.concat([
-				new UV(u0, v0),
-				new UV(u1, v0),
-				new UV(u1, v1),
-				new UV(u0, v0),
-				new UV(u1, v1),
-				new UV(u0, v1),
-			]);
-		}
 
 		for (x in 0...DIMENSION) {
 			for (y in 0...DIMENSION) {
 				for (z in 0...DIMENSION) {
+					var blockID: Int = BlockData.getID(getBlock(x, y, z));
+					var block: BlockDef = BlockRegistry.definitions[blockID];
+
+					function add(a: Point, b: Point, c: Point, d: Point, i: Int) : Void {
+						points = points.concat([a, b, c, a, c, d]);
+						
+						var basePos = Atlas.getTex(block.textures[i]);
+
+						var u0: Float = (basePos.x) / Atlas.WIDTH;
+						var u1: Float = (basePos.x + 1) / Atlas.WIDTH;
+						var v0: Float = (basePos.y) / Atlas.HEIGHT;
+						var v1: Float = (basePos.y + 1) / Atlas.HEIGHT;
+
+						uvs = uvs.concat([
+							new UV(u0, v0),
+							new UV(u1, v0),
+							new UV(u1, v1),
+							new UV(u0, v0),
+							new UV(u1, v1),
+							new UV(u0, v1),
+						]);
+					}
+
 					// Skip air
 					if ( ! isSolid(x, y, z) ) { continue; }
-
+					
+					// -X
 					if ( ! isSolid(x - 1, y, z) ) {
 						add(
 							new Point(x, y, z),
 							new Point(x, y, z + 1),
 							new Point(x, y + 1, z + 1),
 							new Point(x, y + 1, z),
+							0
 						);
 					}
 
+					// +X
 					if ( ! isSolid(x + 1, y, z) ) {
 						add(
 							new Point(x + 1, y, z),
 							new Point(x + 1, y + 1, z),
 							new Point(x + 1, y + 1, z + 1),
 							new Point(x + 1, y, z + 1),
+							1
 						);
 					}
 
+					// -Y
 					if ( ! isSolid(x, y - 1, z) ) {
 						add(
 							new h3d.col.Point(x, y, z),
 							new h3d.col.Point(x + 1, y, z),
 							new h3d.col.Point(x + 1, y, z + 1),
 							new h3d.col.Point(x, y, z + 1),
+							2
 						);
 					}
 
+					// +Y
 					if ( ! isSolid(x, y + 1, z) ) {
 						add(
 							new h3d.col.Point(x, y + 1, z),
 							new h3d.col.Point(x, y + 1, z + 1),
 							new h3d.col.Point(x + 1, y + 1, z + 1),
 							new h3d.col.Point(x + 1, y + 1, z),
+							3
 						);
 					}
 
+					// -Z
 					if ( ! isSolid(x, y, z - 1) ) {
 						add(
 							new h3d.col.Point(x, y, z),
 							new h3d.col.Point(x, y + 1, z),
 							new h3d.col.Point(x + 1, y + 1, z),
 							new h3d.col.Point(x + 1, y, z),
+							4
 						);
 					}
 
+					// +Z
 					if ( ! isSolid(x, y, z + 1) ) {
 						add(
 							new h3d.col.Point(x, y, z + 1),
 							new h3d.col.Point(x + 1, y, z + 1),
 							new h3d.col.Point(x + 1, y + 1, z + 1),
 							new h3d.col.Point(x, y + 1, z + 1),
+							5
 						);
 					}
 				}
