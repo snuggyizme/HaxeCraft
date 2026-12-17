@@ -29,6 +29,7 @@ class Main extends hxd.App {
 
 		s3d.camera.pos.set(10, 10, 8);
 		s3d.camera.target.set();
+		s3d.camera.fovY = 50.0;
 		new h3d.scene.CameraController(s3d).loadFromCamera();
 
 		updateTargets.push(new Skybox(s3d));
