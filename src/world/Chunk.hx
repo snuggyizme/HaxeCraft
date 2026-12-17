@@ -1,5 +1,8 @@
 package world;
 
+import hxd.Res;
+import h3d.prim.UV;
+import graphics.Atlas;
 import h3d.scene.Mesh;
 import h3d.prim.Polygon;
 import h3d.col.Point;
@@ -70,9 +73,26 @@ class Chunk extends Obj3D {
 
 	public function buildMesh() : Void {
 		var points: Array<Point> = [];
+		var uvs: Array<UV> = [];
 		
-		function add(a: Point, b: Point, c: Point, d: Point) : Void {
-			points.concat([a, b, c, a, c, d]);
+		function add(a: Point, b: Point, c: Point, d: Point, tile: Int) : Void {
+			points = points.concat([a, b, c, a, c, d]);
+			
+			var basePos = Atlas.getTex(tile);
+
+			var u0: Float = basePos.x;
+			var u1: Float = basePos.x + 1;
+			var v0: Float = basePos.y;
+			var v1: Float = basePos.y + 1;
+
+			uvs = uvs.concat([
+				new UV(u0, v0),
+				new UV(u1, v0),
+				new UV(u1, v1),
+				new UV(u0, v0),
+				new UV(u1, v1),
+				new UV(u0, v1),
+			]);
 		}
 
 		for (x in 0...DIMENSION) {
@@ -139,14 +159,11 @@ class Chunk extends Obj3D {
 		}
 
 		var primative = new Polygon(points);
+		primative.uvs = uvs;
 		primative.addNormals();
 
-		if ( mesh == null ) {
-			mesh = new Mesh(primative);
-		}
-		else {
-			mesh = new Mesh(primative);
-		}
+		mesh = new Mesh(primative);
+		mesh.material.texture = Res.atlas_png.toTexture();
 
 		mesh.setPosition(pos.x * DIMENSION, pos.y * DIMENSION, pos.z * DIMENSION);
 	}

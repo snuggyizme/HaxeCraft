@@ -41,6 +41,7 @@ class Skybox extends Obj {
 		sky.material.mainPass.culling = Front;
 		sky.material.mainPass.depthWrite = false;
 		sky.material.shadows = false; // evil grey code of doom rrghh
+		sky.material.mainPass.enableLights = false;
 
 		sky.material.mainPass.addShader(new CubeMap(tex));
 	}
