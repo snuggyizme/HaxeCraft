@@ -33,21 +33,25 @@ class Chunk extends Obj3D {
 	// Set block + metadata
 	public inline function setBlockData(x: Int, y: Int, z: Int, value: Int32) : Void {
 		blocks[x + DIMENSION * (y + DIMENSION * z)] = value;
+		buildMesh();
 	}
 
 	// Set block
 	public inline function setBlock(x: Int, y: Int, z: Int, id: Int) {
 		blocks[x + DIMENSION * (y + DIMENSION * z)] = BlockData.create(id, 0);
+		buildMesh();
 	}
 
 	// Set whole array. Block + metadata
 	public inline function setBlockDataArray(newBlocks: Array<Int32>) : Void {
 		blocks = newBlocks;
+		buildMesh();
 	}
 
 	// Set whole array
 	public inline function setBlockArray(newBlocks: Array<Int>) : Void {
 		blocks = [for (i in 0...newBlocks.length) BlockData.create(newBlocks[i], 0)];
+		buildMesh();
 	}
 
 	public inline function isInBounds(x: Int, y: Int, z: Int) : Bool {
