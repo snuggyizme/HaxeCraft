@@ -31,10 +31,10 @@ class Skybox extends Obj {
 		
 		setFace(0, Res.skybox.miramar_rt);
 		setFace(1, Res.skybox.miramar_lf);
-		setFace(2, Res.skybox.miramar_up);
-		setFace(3, Res.skybox.miramar_dn);
-		setFace(4, Res.skybox.miramar_ft);
-		setFace(5, Res.skybox.miramar_bk);
+		setFace(2, Res.skybox.miramar_ft);
+		setFace(3, Res.skybox.miramar_bk);
+		setFace(4, Res.skybox.miramar_up);
+		setFace(5, Res.skybox.miramar_dn);
 
 		sky.rotate(Math.PI / 2.0, 0, 0);
 
